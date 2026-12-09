@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define Kummer's confluent hypergeometric function by\n\n$$M(s;c;x)={}_1F_1(s;c;x)=\\sum_{n=0}^{\\infty}\\frac{(s)_n}{(c)_n\\,n!}x^n.$$\n\nHere $(s)_n=\\prod_{k=0}^{n-1}(s+k)$ is the rising factorial, with $(s)_0=1$.",
+      "id": "kummer-series",
+      "lean_fragment": "/-- The coefficient of degree n in the defining series for Kummer's function. -/\nnoncomputable def KarpSitnikKummerRatio.kummerCoeff (s c : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval s / ((ascPochhammer ℝ n).eval c * (n.factorial : ℝ))\n\n/-- Kummer's confluent hypergeometric function. -/\nnoncomputable def KarpSitnikKummerRatio.kummer (s c x : ℝ) : ℝ :=\n  ∑' n : ℕ, KarpSitnikKummerRatio.kummerCoeff s c n * x ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All parameters and $x$ are real. Both clauses assume $c>0$ and $\\delta>0$. The positive-ray clause assumes $0<a<b$. The negative-ray clause assumes $a<b<c-\\delta$.",
+      "id": "common-parameters",
+      "lean_fragment": "/-- Karp and Sitnik's conjecture on both real rays. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c δ : ℝ, 0 < c → 0 < δ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix real $a,b,c,\\delta$ with $c>0$ and $\\delta>0$, and put\n\n$$R(x)=\\frac{M(b+\\delta;c;x)\\,M(a;c;x)}{M(a+\\delta;c;x)\\,M(b;c;x)}.$$",
+      "id": "shifted-product-ratio",
+      "lean_fragment": "/-- The quotient in equations (10) and (11). -/\nnoncomputable def KarpSitnikKummerRatio.ratio (a b c δ x : ℝ) : ℝ :=\n  KarpSitnikKummerRatio.kummer (b + δ) c x * KarpSitnikKummerRatio.kummer a c x /\n    (KarpSitnikKummerRatio.kummer (a + δ) c x * KarpSitnikKummerRatio.kummer b c x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $0<a<b$, then $R$ is strictly decreasing on $(0,\\infty)$ and its image is exactly $(A,1)$, where\n\n$$A=\\frac{\\Gamma(a+\\delta)\\Gamma(b)}{\\Gamma(b+\\delta)\\Gamma(a)}.$$",
+      "id": "positive-ray",
+      "lean_fragment": "    ((0 < a → a < b →\n        StrictAntiOn (ratio a b c δ) (Set.Ioi 0) ∧\n        ratio a b c δ '' Set.Ioi 0 =\n          Set.Ioo\n            (Real.Gamma (a + δ) * Real.Gamma b / (Real.Gamma (b + δ) * Real.Gamma a)) 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $a<b<c-\\delta$, then $R$ is strictly increasing on $(-\\infty,0)$ and its image is exactly $(B,1)$, where\n\n$$B=\\frac{\\Gamma(c-a-\\delta)\\Gamma(c-b)}{\\Gamma(c-b-\\delta)\\Gamma(c-a)}.$$",
+      "id": "negative-ray",
+      "lean_fragment": "     (a < b → b < c - δ →\n        StrictMonoOn (ratio a b c δ) (Set.Iio 0) ∧\n        ratio a b c δ '' Set.Iio 0 =\n          Set.Ioo\n            (Real.Gamma (c - a - δ) * Real.Gamma (c - b) /\n              (Real.Gamma (c - b - δ) * Real.Gamma (c - a))) 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both rays with their respective parameter regimes, strict monotonicity directions and exact open images.",
+      "credit": "D. Karp and S. M. Sitnik proved the sharp bounds and then posed the conjecture in their 2009 preprint. The later TrureTuring declaration D5.S3.Analytic.KummerRatio.Result.result proves both clauses.",
+      "motivation": "Theorem 4(c) gives sharp bounds on the shifted Kummer product quotient. The conjecture specifies the order in which the quotient takes values between these bounds as the real argument varies.",
+      "statement": "Define Kummer's confluent hypergeometric function by\n\n$$M(s;c;x)={}_1F_1(s;c;x)=\\sum_{n=0}^{\\infty}\\frac{(s)_n}{(c)_n\\,n!}x^n.$$\n\nHere $(s)_n=\\prod_{k=0}^{n-1}(s+k)$ is the rising factorial, with $(s)_0=1$.\n\nFix real $a,b,c,\\delta$ with $c>0$ and $\\delta>0$, and put\n\n$$R(x)=\\frac{M(b+\\delta;c;x)\\,M(a;c;x)}{M(a+\\delta;c;x)\\,M(b;c;x)}.$$\n\nIf $0<a<b$, then $R$ is strictly decreasing on $(0,\\infty)$ and its image is exactly $(A,1)$, where\n\n$$A=\\frac{\\Gamma(a+\\delta)\\Gamma(b)}{\\Gamma(b+\\delta)\\Gamma(a)}.$$\n\nIf $a<b<c-\\delta$, then $R$ is strictly increasing on $(-\\infty,0)$ and its image is exactly $(B,1)$, where\n\n$$B=\\frac{\\Gamma(c-a-\\delta)\\Gamma(c-b)}{\\Gamma(c-b-\\delta)\\Gamma(c-a)}.$$",
+      "title": "Karp–Sitnik conjecture on the monotonicity of the shifted Kummer ratio"
+    },
+    "zh": {
+      "contribution": "冻结目标分别按两个半轴各自的参数条件表述严格单调方向和精确开区间像集。",
+      "credit": "D. Karp 和 S. M. Sitnik 在 2009 年预印本中证明锐界，并提出后续猜想。TrureTuring 的固定声明 D5.S3.Analytic.KummerRatio.Result.result 随后形式化证明了两项结论。",
+      "motivation": "定理 4(c) 给出了 Kummer 函数上参数移位乘积比的锐界。猜想描述实自变量变化时，该比值在锐界之间取值的顺序。",
+      "statement": "定义 Kummer 合流超几何函数\n\n$$M(s;c;x)={}_1F_1(s;c;x)=\\sum_{n=0}^{\\infty}\\frac{(s)_n}{(c)_n\\,n!}x^n.$$\n\n其中 $(s)_n=\\prod_{k=0}^{n-1}(s+k)$ 为上升阶乘，且 $(s)_0=1$。\n\n给定实数 $a,b,c,\\delta$，满足 $c>0$ 且 $\\delta>0$，令\n\n$$R(x)=\\frac{M(b+\\delta;c;x)\\,M(a;c;x)}{M(a+\\delta;c;x)\\,M(b;c;x)}.$$\n\n若 $0<a<b$，则 $R$ 在 $(0,\\infty)$ 上严格递减，且值域恰为 $(A,1)$，其中\n\n$$A=\\frac{\\Gamma(a+\\delta)\\Gamma(b)}{\\Gamma(b+\\delta)\\Gamma(a)}.$$\n\n若 $a<b<c-\\delta$，则 $R$ 在 $(-\\infty,0)$ 上严格递增，且值域恰为 $(B,1)$，其中\n\n$$B=\\frac{\\Gamma(c-a-\\delta)\\Gamma(c-b)}{\\Gamma(c-b-\\delta)\\Gamma(c-a)}.$$",
+      "title": "Karp–Sitnik 关于 Kummer 函数上参数移位乘积比单调性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165111-9D90-KarpSitnikKummerRatio",
+  "review_scope": {
+    "boundary_cases": "The ratio is one at the common finite boundary x = 0. Theorem 4(c) supplies the lower limiting values at the respective infinities and strict inequalities on the rays.",
+    "correspondence": {
+      "conclusion": "The positive branch is strictly decreasing with image (A, 1) and the negative branch is strictly increasing with image (B, 1).",
+      "correspondence": "Both branches use one ratio definition. The paper’s phrase “onto (1, A)” puts the endpoints in the order of decrease. The Lean image uses the lower endpoint A first.",
+      "definitions": "Equation (1) fixes the Kummer series with ascending Pochhammer factors. Equations (10) and (11) fix the shifted product quotient and the two Gamma endpoints.",
+      "hypotheses": "The shared assumptions are c > 0 and δ > 0. The positive and negative rays impose 0 < a < b and a < b < c − δ, respectively.",
+      "reviewer": "site-review-8EIEDHkccsnGDNbZhoUFVOokawqyPwCnjH_2vk3W72I",
+      "scope": "The target contains both clauses of the page 8 conjecture. Theorem 4(c) supplies the sharp bounds and TrureTuring supplies the later formal proof.",
+      "source_statement": "The unnumbered conjecture on page 8 of arXiv:0902.3073v1 asks for monotonicity and the exact ranges of the middle quotient in equations (10) and (11)."
+    },
+    "dependencies": "Mathlib supplies ascending Pochhammer polynomials and Real.Gamma. The source definitions, hypotheses and endpoints are anchored to equations (1), (10) and (11).",
+    "domains": "The four parameters and the argument are real. The branch assumptions ensure that the algebraic expression represents the paper’s quotient on both open rays.",
+    "nonvacuity": "The tuple a = 1, b = 2, c = 4 and δ = 1 satisfies both branches. The negative branch also admits a = −1, b = 0, c = 2 and δ = 1.",
+    "preparer": "site-publication-ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
+    "reviewer": "site-review-8EIEDHkccsnGDNbZhoUFVOokawqyPwCnjH_2vk3W72I",
+    "source_sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19",
+    "target_digest": "109537aa8a04219a9114a8ca8438e07b430469bbe42e8f59baaadfbe719eac5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Karp",
+      "S. M. Sitnik"
+    ],
+    "locator": "arXiv:0902.3073v1, §3, printed and PDF p. 8, unnumbered Conjecture following Theorem 4, referring to equations (10) and (11) on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Karp and Sitnik established the sharp bounds for this quotient in Theorem 4(c). Their subsequent conjecture asks for monotonicity and the exact image on each real ray.",
+    "revision": "ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
+    "sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19"
+  },
+  "source_digest": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19",
+  "sources": {
+    "README.md": {
+      "sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Polynomial.Pochhammer\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\n/-- The coefficient of degree n in the defining series for Kummer's function. -/\nnoncomputable def KarpSitnikKummerRatio.kummerCoeff (s c : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval s / ((ascPochhammer ℝ n).eval c * (n.factorial : ℝ))\n\n/-- Kummer's confluent hypergeometric function. -/\nnoncomputable def KarpSitnikKummerRatio.kummer (s c x : ℝ) : ℝ :=\n  ∑' n : ℕ, KarpSitnikKummerRatio.kummerCoeff s c n * x ^ n\n\n/-- The quotient in equations (10) and (11). -/\nnoncomputable def KarpSitnikKummerRatio.ratio (a b c δ x : ℝ) : ℝ :=\n  KarpSitnikKummerRatio.kummer (b + δ) c x * KarpSitnikKummerRatio.kummer a c x /\n    (KarpSitnikKummerRatio.kummer (a + δ) c x * KarpSitnikKummerRatio.kummer b c x)\n\nopen KarpSitnikKummerRatio\n\n/-- Karp and Sitnik's conjecture on both real rays. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c δ : ℝ, 0 < c → 0 < δ →\n    ((0 < a → a < b →\n        StrictAntiOn (ratio a b c δ) (Set.Ioi 0) ∧\n        ratio a b c δ '' Set.Ioi 0 =\n          Set.Ioo\n            (Real.Gamma (a + δ) * Real.Gamma b / (Real.Gamma (b + δ) * Real.Gamma a)) 1) ∧\n     (a < b → b < c - δ →\n        StrictMonoOn (ratio a b c δ) (Set.Iio 0) ∧\n        ratio a b c δ '' Set.Iio 0 =\n          Set.Ioo\n            (Real.Gamma (c - a - δ) * Real.Gamma (c - b) /\n              (Real.Gamma (c - b - δ) * Real.Gamma (c - a))) 1))\n",
+    "state": "preparing",
+    "target_digest": "109537aa8a04219a9114a8ca8438e07b430469bbe42e8f59baaadfbe719eac5c"
+  },
+  "target_id": "proposition"
+}
