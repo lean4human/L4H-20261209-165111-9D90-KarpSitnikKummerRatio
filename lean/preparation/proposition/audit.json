@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty product and factorial at n = 0 both equal one. Thus the constant term and the value of the Kummer function at x = 0 are one.",
+      "clause": "kummer-series",
+      "conclusion": "The Lean series sums the displayed coefficients multiplied by x to the nth power, with the same factorial, Pochhammer factors and power as in equation (1).",
+      "definitions": "Lean evaluates the ascending Pochhammer polynomials at s and c and divides by the lower Pochhammer factor times the factorial cast to real.",
+      "dependencies": "This definition uses Mathlib ascending Pochhammer polynomials, the natural factorial and the infinite series sum over natural numbers.",
+      "hypotheses": "The shared condition c > 0 makes every factor in the lower Pochhammer symbol positive in both branches.",
+      "nonvacuity": "For example c = 4 is admissible and the Kummer series defines an entire function of x for each real upper parameter.",
+      "quantifiers": "Equation (1) supplies the Kummer series for each real upper parameter s and real argument x. The summation runs through all natural numbers starting at zero.",
+      "scope_and_credit": "Karp and Sitnik give the standard Kummer series in equation (1) on page 1, which identifies the function used in the page 8 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities on c and δ are strict, so either equality c = 0 or δ = 0 lies outside the stated parameter domain.",
+      "clause": "common-parameters",
+      "conclusion": "The shared conditions apply to the positive and negative conclusions, which each have their own additional parameter hypotheses.",
+      "definitions": "The four parameters are the two upper parameters, the common lower parameter and the shift. The ratio takes a real argument.",
+      "dependencies": "The real order interprets the displayed inequalities. Theorem 4(c) fixes the domains referenced by the two conjecture clauses.",
+      "hypotheses": "Theorem 4 assumes δ > 0 and equations (10) and (11) both require c > 0. The Lean implications place these assumptions outside the conjunction.",
+      "nonvacuity": "For example a = 1, b = 2, c = 4 and δ = 1 satisfy the shared conditions and the assumptions of each branch.",
+      "quantifiers": "The outer universal statement ranges over all real a, b, c and δ. The ratio argument x is real and belongs to the respective ray in each branch.",
+      "scope_and_credit": "The common assumptions follow from Karp and Sitnik’s Theorem 4 and the two equations to which the conjecture refers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 all four factors are one and the ratio is one. Both ray domains are open at zero.",
+      "clause": "shifted-product-ratio",
+      "conclusion": "This is the middle quotient of both equations (10) and (11), with the same placement of the shifts and unshifted factors.",
+      "definitions": "The numerator uses upper parameters b + δ and a. The denominator uses a + δ and b. The four Kummer functions share c and x.",
+      "dependencies": "The quotient uses the frozen Kummer series in each factor. The classical interpretation on the two domains uses the series and the Kummer transformation.",
+      "hypotheses": "The upper parameters in the four factors are positive in the positive branch. Their complementary parameters c − s are positive in the negative branch.",
+      "nonvacuity": "The denominator is positive on the positive ray by the defining series. On the negative ray the Kummer transformation gives a positive exponential factor times a Kummer function with positive parameters and argument.",
+      "quantifiers": "The same expression applies for all real a, b, c, δ and x, with each branch restricting these variables to the admissible source domain.",
+      "scope_and_credit": "Theorem 4(c) of Karp and Sitnik contains the two bounds for this quotient. Their following conjecture concerns its variation in the real argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the value is one. Equation (10) gives A < R(x) < 1 on the ray and the sharpness statement gives A as the limit at positive infinity.",
+      "clause": "positive-ray",
+      "conclusion": "The quotient is strictly decreasing with image Set.Ioo A 1. The phrase “onto (1, A)” lists the endpoints in the order of decrease.",
+      "definitions": "The middle quotient is the ratio in equation (10). A is the Gamma product at a + δ and b divided by the Gamma product at b + δ and a.",
+      "dependencies": "Equation (10) supplies the Gamma endpoint. The target uses Real.Gamma, StrictAntiOn and equality with an open interval.",
+      "hypotheses": "The assumptions are c > 0, δ > 0 and 0 < a < b. The use of Set.Ioi 0 restricts the real argument to x > 0.",
+      "nonvacuity": "The parameters a = 1, b = 2, c = 4 and δ = 1 are admissible and yield A = 1/2. The ray includes the distinct arguments 1 and 2.",
+      "quantifiers": "For all admissible real parameters, StrictAntiOn compares every ordered pair of positive real arguments. The image equality specifies exactly the attained real values.",
+      "scope_and_credit": "Karp and Sitnik establish the sharp bounds in Theorem 4(c). The first clause of the following conjecture states the direction in x and the image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the value is one. Equation (11) gives B < R(x) < 1 for negative x and the sharpness statement gives B as the limit at negative infinity.",
+      "clause": "negative-ray",
+      "conclusion": "The quotient is strictly increasing with exact image Set.Ioo B 1, which is the open interval stated in the second clause.",
+      "definitions": "The ratio is the middle expression of equation (11). B has Gamma factors at c − a − δ and c − b over those at c − b − δ and c − a.",
+      "dependencies": "Equation (11) supplies the Gamma endpoint. The target uses Real.Gamma, StrictMonoOn and equality with an open interval.",
+      "hypotheses": "The assumptions are c > 0, δ > 0 and a < b < c − δ. The set Set.Iio 0 restricts x to the negative ray and the parameter inequalities allow nonpositive a and b.",
+      "nonvacuity": "The values a = −1, b = 0, c = 2 and δ = 1 are admissible and give B = 1/2. The ray includes the distinct arguments −2 and −1.",
+      "quantifiers": "For all admissible real parameters, StrictMonoOn compares every ordered pair of negative real arguments. The image equality specifies exactly the attained real values.",
+      "scope_and_credit": "Karp and Sitnik establish the sharp bounds in Theorem 4(c). The second clause of the following conjecture states the direction in x and the image.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "024875fb162539fecc57a82e15f32623c78f7e602bf35adb00b18a75e74bbea9",
+  "repository": "lean4human/L4H-20261209-165111-9D90-KarpSitnikKummerRatio",
+  "reviewer_operation": "site-review-8EIEDHkccsnGDNbZhoUFVOokawqyPwCnjH_2vk3W72I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1) fixes the series. Theorem 4(c) and equations (10) and (11) fix the shared conditions, the quotient, both branch domains and both Gamma endpoints. The two clauses on page 8 give the directions and exact open images recorded by the frozen conjunction. The strict reading agrees with the archived interpretation. A nonconstant real analytic function that is monotone on a ray is strictly monotone there, since equal values at two arguments would force a constant segment. The sharp bounds and unequal boundary values guarantee nonconstancy on each ray.",
+  "source_digest": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19",
+  "target_id": "proposition"
+}

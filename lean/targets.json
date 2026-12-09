@@ -24,6 +24,30 @@
           "value": "猜想确定了该比值在两个半轴上取遍伽马函数所给锐界之间各值的顺序。"
         }
       },
+      "review": {
+        "boundary_cases": "The ratio is one at the common finite boundary x = 0. Theorem 4(c) supplies the lower limiting values at the respective infinities and strict inequalities on the rays.",
+        "correspondence": {
+          "conclusion": "The positive branch is strictly decreasing with image (A, 1) and the negative branch is strictly increasing with image (B, 1).",
+          "correspondence": "Both branches use one ratio definition. The paper’s phrase “onto (1, A)” puts the endpoints in the order of decrease. The Lean image uses the lower endpoint A first.",
+          "definitions": "Equation (1) fixes the Kummer series with ascending Pochhammer factors. Equations (10) and (11) fix the shifted product quotient and the two Gamma endpoints.",
+          "hypotheses": "The shared assumptions are c > 0 and δ > 0. The positive and negative rays impose 0 < a < b and a < b < c − δ, respectively.",
+          "reviewer": "site-review-8EIEDHkccsnGDNbZhoUFVOokawqyPwCnjH_2vk3W72I",
+          "scope": "The target contains both clauses of the page 8 conjecture. Theorem 4(c) supplies the sharp bounds and TrureTuring supplies the later formal proof.",
+          "source_statement": "The unnumbered conjecture on page 8 of arXiv:0902.3073v1 asks for monotonicity and the exact ranges of the middle quotient in equations (10) and (11)."
+        },
+        "dependencies": "Mathlib supplies ascending Pochhammer polynomials and Real.Gamma. The source definitions, hypotheses and endpoints are anchored to equations (1), (10) and (11).",
+        "domains": "The four parameters and the argument are real. The branch assumptions ensure that the algebraic expression represents the paper’s quotient on both open rays.",
+        "evidence": {
+          "audit_sha256": "49cb962329c452d1da5f7a1a9e18b0e1cf70cee08ba6635b9d0564d42ac9b50c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "024875fb162539fecc57a82e15f32623c78f7e602bf35adb00b18a75e74bbea9"
+        },
+        "nonvacuity": "The tuple a = 1, b = 2, c = 4 and δ = 1 satisfies both branches. The negative branch also admits a = −1, b = 0, c = 2 and δ = 1.",
+        "preparer": "site-publication-ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
+        "reviewer": "site-review-8EIEDHkccsnGDNbZhoUFVOokawqyPwCnjH_2vk3W72I",
+        "source_sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19",
+        "target_digest": "109537aa8a04219a9114a8ca8438e07b430469bbe42e8f59baaadfbe719eac5c"
+      },
       "source": {
         "authors": [
           "D. Karp",
@@ -35,7 +59,7 @@
         "revision": "ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
         "sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "109537aa8a04219a9114a8ca8438e07b430469bbe42e8f59baaadfbe719eac5c"
     }
   }
