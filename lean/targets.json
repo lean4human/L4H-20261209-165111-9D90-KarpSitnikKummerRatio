@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165111-9D90-KarpSitnikKummerRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define Kummer's confluent hypergeometric function by\n\n$$M(s;c;x)={}_1F_1(s;c;x)=\\sum_{n=0}^{\\infty}\\frac{(s)_n}{(c)_n\\,n!}x^n.$$\n\nHere $(s)_n=\\prod_{k=0}^{n-1}(s+k)$ is the rising factorial, with $(s)_0=1$.\n\nFix real $a,b,c,\\delta$ with $c>0$ and $\\delta>0$, and put\n\n$$R(x)=\\frac{M(b+\\delta;c;x)\\,M(a;c;x)}{M(a+\\delta;c;x)\\,M(b;c;x)}.$$\n\nIf $0<a<b$, then $R$ is strictly decreasing on $(0,\\infty)$ and its image is exactly $(A,1)$, where\n\n$$A=\\frac{\\Gamma(a+\\delta)\\Gamma(b)}{\\Gamma(b+\\delta)\\Gamma(a)}.$$\n\nIf $a<b<c-\\delta$, then $R$ is strictly increasing on $(-\\infty,0)$ and its image is exactly $(B,1)$, where\n\n$$B=\\frac{\\Gamma(c-a-\\delta)\\Gamma(c-b)}{\\Gamma(c-b-\\delta)\\Gamma(c-a)}.$$",
+          "title": "Karp–Sitnik conjecture on the monotonicity of the shifted Kummer ratio",
+          "value": "The conjecture determines the order in which the quotient takes all values between the sharp gamma bounds on each ray."
+        },
+        "zh": {
+          "statement": "定义 Kummer 合流超几何函数\n\n$$M(s;c;x)={}_1F_1(s;c;x)=\\sum_{n=0}^{\\infty}\\frac{(s)_n}{(c)_n\\,n!}x^n.$$\n\n其中 $(s)_n=\\prod_{k=0}^{n-1}(s+k)$ 为上升阶乘，且 $(s)_0=1$。\n\n给定实数 $a,b,c,\\delta$，满足 $c>0$ 且 $\\delta>0$，令\n\n$$R(x)=\\frac{M(b+\\delta;c;x)\\,M(a;c;x)}{M(a+\\delta;c;x)\\,M(b;c;x)}.$$\n\n若 $0<a<b$，则 $R$ 在 $(0,\\infty)$ 上严格递减，且值域恰为 $(A,1)$，其中\n\n$$A=\\frac{\\Gamma(a+\\delta)\\Gamma(b)}{\\Gamma(b+\\delta)\\Gamma(a)}.$$\n\n若 $a<b<c-\\delta$，则 $R$ 在 $(-\\infty,0)$ 上严格递增，且值域恰为 $(B,1)$，其中\n\n$$B=\\frac{\\Gamma(c-a-\\delta)\\Gamma(c-b)}{\\Gamma(c-b-\\delta)\\Gamma(c-a)}.$$",
+          "title": "Karp–Sitnik 关于 Kummer 函数上参数移位乘积比单调性的猜想",
+          "value": "猜想确定了该比值在两个半轴上取遍伽马函数所给锐界之间各值的顺序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Karp",
+          "S. M. Sitnik"
+        ],
+        "locator": "arXiv:0902.3073v1, §3, printed and PDF p. 8, unnumbered Conjecture following Theorem 4, referring to equations (10) and (11) on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Karp and Sitnik established the sharp bounds for this quotient in Theorem 4(c). Their subsequent conjecture asks for monotonicity and the exact image on each real ray.",
+        "revision": "ecffbbb5252f4fe17e2a5d0f5dec1f626bb8e830",
+        "sha256": "91e808a09071b77396f5454ed7f53711ab422bf6302c2660e77d3c1a930d9c19"
+      },
+      "state": "preparing",
+      "target_digest": "109537aa8a04219a9114a8ca8438e07b430469bbe42e8f59baaadfbe719eac5c"
+    }
+  }
 }
